@@ -13,14 +13,18 @@ Local ABAP Language Server (`--stdio`) built on `@abaplint/core` and `vscode-lan
 ## Setup
 
 ```bash
+git clone git@github.com:Via04/abap_lsp.git <path_to_abap_lsp>
+cd <path_to_abap_lsp>
 npm install
 ```
+
+No build step is needed — `server.js` is plain JS and runs directly from the repository root (`<path_to_abap_lsp>/server.js`).
 
 ## Neovim (`nvim-lspconfig` / Neovim 0.11+)
 
 ```lua
 vim.lsp.config("abaplint", {
-  cmd = { "node", "C:/dev/projects/abap_lsp/server.js", "--stdio" },
+  cmd = { "node", "<path_to_abap_lsp>/server.js", "--stdio" },
   filetypes = { "abap" },
   root_markers = { "abaplint.json", ".abapgit.xml", ".git" },
 })
@@ -31,7 +35,7 @@ vim.lsp.enable("abaplint")
 
 - `runners/abap_single_unit.mjs` — runs/debugs a single ABAP Unit test (by class/method filter) over transpiled `open-abap` `output/`, including FUGR local test classes. Used by Neovim DAP (`pwa-node`).
   ```bash
-  node C:/dev/projects/abap_lsp/runners/abap_single_unit.mjs --root <repo> <method_or_class_filter>
+  node <path_to_abap_lsp>/runners/abap_single_unit.mjs --root <repo> <method_or_class_filter>
   ```
 - `runners/run-fugr-tests.mjs` — standalone runner & `discoverSuites()` helper for `FOR TESTING` local classes inside function groups (`*.fugr.*`), which `@abaplint/transpiler-cli` omits from `output/index.mjs`.
 - `runners/db-setup.mjs` — initializes in-memory SQLite `DEFAULT` DB connection for `open-abap` and seeds `local_fixtures/*.txt`.
