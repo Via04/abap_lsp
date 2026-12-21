@@ -13,7 +13,7 @@ Local ABAP Language Server (`--stdio`) built on `@abaplint/core` and `vscode-lan
 ## Setup
 
 ```bash
-git clone git@github.com:Via04/abap_lsp.git <path_to_abap_lsp>
+git clone https://github.com/Via04/abap_lsp.git <path_to_abap_lsp>
 cd <path_to_abap_lsp>
 npm install
 ```

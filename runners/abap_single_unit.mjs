@@ -58,7 +58,6 @@ const suites = new Function(`${getDataMatch[0]}; return getData();`)();
 const fugrRunnerCandidates = [
   path.join(rootDir, "scripts", "run-fugr-tests.mjs"),
   path.join(__dirname, "run-fugr-tests.mjs"),
-  "C:/dev/abap/reuse/templates/run-fugr-tests.mjs",
 ];
 const fugrRunner = fugrRunnerCandidates.find((p) => fs.existsSync(p));
 if (fugrRunner && fs.existsSync(path.join(rootDir, "abap_transpile.json"))) {
