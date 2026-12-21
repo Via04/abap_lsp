@@ -26,3 +26,11 @@ vim.lsp.config("abaplint", {
 })
 vim.lsp.enable("abaplint")
 ```
+
+## ABAP Unit Test Runners (`runners/`)
+
+- `runners/abap_single_unit.mjs` — runs/debugs a single ABAP Unit test (by class/method filter) over transpiled `open-abap` `output/`, including FUGR local test classes. Used by Neovim DAP (`pwa-node`).
+  ```bash
+  node C:/dev/projects/abap_lsp/runners/abap_single_unit.mjs --root <repo> <method_or_class_filter>
+  ```
+- `runners/run-fugr-tests.mjs` — standalone runner & `discoverSuites()` helper for `FOR TESTING` local classes inside function groups (`*.fugr.*`), which `@abaplint/transpiler-cli` omits from `output/index.mjs`.
