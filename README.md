@@ -34,5 +34,5 @@ vim.lsp.enable("abaplint")
   node C:/dev/projects/abap_lsp/runners/abap_single_unit.mjs --root <repo> <method_or_class_filter>
   ```
 - `runners/run-fugr-tests.mjs` — standalone runner & `discoverSuites()` helper for `FOR TESTING` local classes inside function groups (`*.fugr.*`), which `@abaplint/transpiler-cli` omits from `output/index.mjs`.
-- `runners/db-setup.mjs` — initializes in-memory SQLite `DEFAULT` DB connection for `open-abap` and seeds `local_fixtures/dev_tables/*.txt`.
+- `runners/db-setup.mjs` — initializes in-memory SQLite `DEFAULT` DB connection for `open-abap` and seeds `local_fixtures/*.txt`.
 - `runners/post-transpile.mjs` — post-transpile workarounds for `@abaplint/transpiler-cli` (`if_fdt_types.name`, `FREE MEMORY ID` interface constant prefix).

@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { SQLiteDatabaseClient } from "@abaplint/database-sqlite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const FIXTURES_DIR = path.resolve(__dirname, "../local_fixtures/dev_tables");
+const FIXTURES_DIR = path.resolve(__dirname, "../local_fixtures");
+const LEGACY_FIXTURES_DIR = path.resolve(__dirname, "../local_fixtures/dev_tables");
 
 function parseNumericColumns(sqliteSchemas) {
   const numColsByTable = new Map();
@@ -33,10 +34,17 @@ function sqlLiteral(val, isNumeric) {
 }
 
 async function loadDevFixtures(db, sqliteSchemas) {
-  if (!fs.existsSync(FIXTURES_DIR)) return;
-  const numColsByTable = parseNumericColumns(sqliteSchemas);
-  const files = fs.readdirSync(FIXTURES_DIR).filter((f) => f.toLowerCase().endsWith(".txt"));
+  let dir = FIXTURES_DIR;
+  let files = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith(".txt"))
+    : [];
+  if (files.length === 0 && fs.existsSync(LEGACY_FIXTURES_DIR)) {
+    dir = LEGACY_FIXTURES_DIR;
+    files = fs.readdirSync(dir).filter((f) => f.toLowerCase().endsWith(".txt"));
+  }
   if (files.length === 0) return;
+
+  const numColsByTable = parseNumericColumns(sqliteSchemas);
 
   await db.execute("BEGIN TRANSACTION;");
   try {
@@ -44,7 +52,7 @@ async function loadDevFixtures(db, sqliteSchemas) {
       const table = file.replace(/\.txt$/i, "").toLowerCase();
       if (!numColsByTable.has(table)) continue;
 
-      const raw = fs.readFileSync(path.join(FIXTURES_DIR, file), "utf8").replace(/^\uFEFF/, "");
+      const raw = fs.readFileSync(path.join(dir, file), "utf8").replace(/^\uFEFF/, "");
       const lines = raw.split(/\r?\n/).filter((l) => l.trim() !== "");
       if (lines.length < 2) continue;
 
@@ -69,7 +77,7 @@ async function loadDevFixtures(db, sqliteSchemas) {
 /**
  * Initializes the in-memory SQLite DEFAULT database connection for open-abap,
  * creates all DDIC tables from .tabl.xml definitions, and seeds DEV fixtures
- * from local_fixtures/dev_tables/*.txt (semicolon-delimited).
+ * from local_fixtures/*.txt (semicolon-delimited; falls back to local_fixtures/dev_tables/*.txt).
  * Set ABAP_SQL_TRACE=1 to print executed ABAP Open SQL statements.
  */
 export async function setup(abap, schemas, insert) {
