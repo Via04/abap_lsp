@@ -1,0 +1,25 @@
+{
+  "name": "abap_lsp",
+  "version": "1.0.0",
+  "description": "Local ABAP Language Server powered by @abaplint/core with rich completions, document symbols, and sibling include fallback",
+  "main": "server.js",
+  "bin": {
+    "abap-lsp": "./server.js"
+  },
+  "scripts": {
+    "start": "node server.js --stdio"
+  },
+  "keywords": [
+    "abap",
+    "lsp",
+    "abaplint",
+    "neovim"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@abaplint/core": "^2.120.132",
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.16"
+  }
+}
